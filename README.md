@@ -5,7 +5,7 @@ Juego de cartas de casino, en su modalidad clásica europea, implementado como a
 En ningún momento de este proyecto se realizarán apuestas con dinero real, siempre serán cantidades ficticias.
 
 
-## 📈 Versión 1.1.5
+## 📈 Versión 1.2.0
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000) ![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=fff)
 
 Esta es una versión estable del proyecto, desarrollada únicamente con tecnologías Front-End nativas: JavaScript, HTML y CSS. Se utiliza la librería Bootstrap en local y la aplicación no necesita procesos de compilación, ni instalación de dependencias, ni conexión a Internet.
@@ -45,7 +45,7 @@ Por ejemplo, el cuadro de diálogo del resultado se cierra con el botón "C**o**
 Además, para una mayor comodidad, se han buscado combinaciones de teclas juntas entre sí. Por un lado, la de las letras contiguas `E` `R` `T` para los botones superiores. Para los inferiores y el de "C**o**ntinuar", que son los más usados, también se les ha asignado la combinación de las flechas ⬅⬇➡⬆ y los números 1️⃣2️⃣3️⃣5️⃣, los cuales, en el teclado numérico, siguen el mismo patrón triangular que las flechas.
 
 Por tanto, quedan asignadas a los botones las teclas de estos símbolos:
-- Letras `E` y `e`: "R**e**sultado previo".
+- Letras `E` y `e`: "Último r**e**sultado".
 - Letras `R` y `r`: "**R**eglas".
 - Letras `T` y `t`: "**T**utorial".
 - Letras `N` y `n`, número `1` y flecha `⬅`: "**N**uevo juego".

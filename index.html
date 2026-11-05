@@ -11,7 +11,7 @@
         
         <!-- Estilos -->
         <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-        <link rel="stylesheet" href="assets/css/styles.css?v=1.1">
+        <link rel="stylesheet" href="assets/css/styles.css?v=1.2">
         
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon" href="assets/icon/favicon.ico">
@@ -26,7 +26,7 @@
 
         <div class="row container">
             <div class="col">
-                <button id="botonResultado" class="btn btn-info mb-2 mr-1">R<u>e</u>sultado previo</button>
+                <button id="botonResultado" class="btn btn-info mb-2 mr-1">Último r<u>e</u>sultado</button>
                 <a id="botonReglas" href="assets/pdf/rules.pdf" target="_blank" class="btn btn-info mb-2 mr-1"><u>R</u>eglas</a>
                 <a id="botonTutorial" href="https://www.youtube.com/watch?v=q1JwKw_c4r0" target="_blank" class="btn btn-info mb-2"><u>T</u>utorial</a> 
             </div>
@@ -43,7 +43,7 @@
 
         <div class="row container">
             <div class="col">
-                <h3>Jugador: <span>0</span> puntos</h3>
+                <h3>Usted: <span>0</span> puntos</h3>
                 <div id="cartasJugador" class="mano-cartas">
                     <!-- Contenido dinámico -->
                 </div>
@@ -59,13 +59,33 @@
         </div>
 
         <dialog id="dialogoInfo">
-            <h4>Último resultado:</h4>
-            <p id="textoResultado">Aún no se ha terminado la primera partida...</p>
+            <!-- Contenido dinámico -->
+            <h4>Resultado: <span id="textoResumen">pendiente ⏳</span></h4>
+            <p id="textoResultado">Aún no ha finalizado la primera partida.</p>
+            <details>
+                <summary>Desplegar o replegar los detalles...</summary>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dato</th>
+                            <th>Crupier</th>
+                            <th>Usted</th>
+                        </tr>
+                    </thead>
+                    <tbody id="textoDetalles">
+                        <tr>
+                            <td>...</td>
+                            <td>...</td>
+                            <td>...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </details>
             <button id="botonContinuar" class="btn btn-info">C<u>o</u>ntinuar</button>
         </dialog>
 
         <script src="assets/js/underscore-min.js"></script>
-        <script src="assets/js/app.js?v=1.1"></script>
+        <script src="assets/js/app.js?v=1.2"></script>
 
     </body>
 

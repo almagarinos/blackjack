@@ -1,7 +1,17 @@
+/* Evita el salto lateral cuando desaparezca el scroll */
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     background-color: #1b4b3d; /* Color te papa green */
     color: #fdf5e6; /* Color old lace */
     margin: 15px 0px;
+}
+
+/* Bloquea el scroll del body cuando el dialog se abre */
+body:has(dialog:modal) {
+    overflow: hidden;
 }
 
 .mano-cartas {
@@ -33,6 +43,11 @@ body {
     cursor: not-allowed;
 }
 
+.btn:focus, summary:focus {
+    outline: none;
+    box-shadow: none;
+}
+
 #dialogoInfo {
     border-width: 1px;
     border-radius: .5rem;
@@ -41,4 +56,37 @@ body {
 
 #dialogoInfo::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
+}
+
+#dialogoInfo #textoResultado {
+    margin-bottom: 0.75rem;
+}
+
+#dialogoInfo details {
+    margin-bottom: 1.25rem;
+    border: 1px solid #1b4b3d;
+    border-radius: 4px;
+}
+
+#dialogoInfo summary {
+    padding: 0px 8px 2px 8px;
+    border-radius: 2px 2px 0px 0px;
+    background-color: #1b4b3d;
+    color: #fdf5e6;
+}
+
+#dialogoInfo table {
+    width: calc(100% - 16px);
+    max-width: 468px;
+    margin: 0px 8px 8px 8px;
+}
+
+#dialogoInfo td {
+    border: 1px dashed #1b4b3d;
+    padding: 4px 8px;
+    text-wrap: balance;
+}
+
+#dialogoInfo td small {
+    vertical-align: 1px;
 }

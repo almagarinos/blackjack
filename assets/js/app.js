@@ -13,7 +13,9 @@ const recuentoPuntos = document.querySelectorAll('span');
 const divCartasCrupier = document.querySelector('#cartasCrupier');
 const divCartasJugador = document.querySelector('#cartasJugador');
 const dialogInfo = document.querySelector('#dialogoInfo');
+const txtResumen = document.querySelector('#textoResumen');
 const txtResultado = document.querySelector('#textoResultado');
+const txtDetalles = document.querySelector('#textoDetalles');
 
 // Botones de la aplicación
 const btnResultado = document.querySelector('#botonResultado');
@@ -33,7 +35,6 @@ btnParar.disabled = true;
 /* Funciones de la aplicación */
 // Se crea el mazo con la nomenclatura que tienen las imágenes de las cartas
 const crearMazo = () => {
-
     // Mazo de tantas barajas como se haya indicado
     for( let b = 1; b <= numBarajas; b++ ) {
 
@@ -161,18 +162,45 @@ const mostrarCarta = ( deQuien ) => {
 }
 
 
+const convertirMano = ( manoCartas ) => {
+    let manoConvertida;
+
+    // Junta en un string el array de cartas
+    manoConvertida = manoCartas.join(' · ').toString();
+
+    // Se convierten los palos en sus símbolos y se ajustan sus tamaños
+    manoConvertida = manoConvertida.replaceAll("C","<small>♣️</small>");
+    manoConvertida = manoConvertida.replaceAll("D","<small>♦️</small>");
+    manoConvertida = manoConvertida.replaceAll("H","<small>♥️</small>");
+    manoConvertida = manoConvertida.replaceAll("S","<small>♠️</small>");
+
+    return manoConvertida;
+}
+
+
+const traducirBooleano = ( booleano ) => {
+    return booleano ? "Sí" : "No";
+}
+
+
 const evaluarMarcador = () => {
-    let resultado;
+    let resultado,
+        manoCrupierDetalle,
+        manoJugadorDetalle,
+        bjCrupierTraducido,
+        bjJugadorTraducido;
+
     let bjJugador = false,
         bjCrupier = false,
         hayEmpate = false,
         jugadorGana = false;
+        resumen = "usted pierde 👎";
 
     if (puntosJugador == 21 && manoJugador.length == 2) {
         bjJugador = true;
         console.info('El jugador tiene blackjack: 21 puntos con 2 cartas.');
     }
-            
+
     if (puntosCrupier == 21 && manoCrupier.length == 2) {
         bjCrupier = true;
         console.info('El crupier tiene blackjack: 21 puntos con 2 cartas.');
@@ -181,34 +209,66 @@ const evaluarMarcador = () => {
     if( puntosJugador === puntosCrupier ) {
         if (puntosJugador == 21) {
             if ( bjJugador && bjCrupier ) {
-                resultado = '¡Es un empate! Ambos tienen 21 puntos con blackjack.';
+                resultado = 'Ambos jugadores tienen blackjack.';
                 hayEmpate = true;
+                resumen = "hay empate 🤝";
             } else if ( bjJugador && !bjCrupier ) {
-                resultado = '¡El jugador gana con blackjack! No hay empate aunque ambos tengan 21 puntos.';
+                resultado = 'Usted tiene blackjack, no hay empate.';
                 jugadorGana = true;
+                resumen = "¡usted gana! 👍";
             } else if ( !bjJugador && bjCrupier ) {
-                resultado = '¡El crupier gana con blackjack! No hay empate aunque ambos tengan 21 puntos.';
+                resultado = 'El crupier tiene blackjack, no hay empate.';
             } else {
-                resultado = '¡Es un empate! Ambos tienen 21 puntos pero sin blackjack.';
+                resultado = 'Ambos tienen 21 puntos, sin blackjack.';
                 hayEmpate = true;
+                resumen = "hay empate 🤝";
             }
         } else {
-            resultado = `¡Es un empate! Se tiene la misma puntuación de ${ puntosJugador } puntos.`;
+            resultado = `Ambos jugadores tienen ${ puntosJugador } puntos.`;
             hayEmpate = true;
+            resumen = "hay empate 🤝";
         }
     } else if ( puntosJugador > 21 ) {
-        resultado = 'El jugador pierde por excederse de 21 puntos.';
+        resultado = 'Usted supera los 21 puntos en su mano.';
     } else if( puntosCrupier > 21 ) {
-        resultado = 'El crupier pierde por excederse de 21 puntos.';
+        resultado = 'La mano del crupier supera los 21 puntos.';
         jugadorGana = true;
+        resumen = "¡usted gana! 👍";
     } else if( puntosJugador > puntosCrupier ) {
-        resultado = '¡El jugador gana con la mejor mano de cartas!';
+        resultado = '¡Usted tiene la mejor mano de cartas!';
         jugadorGana = true;
+        resumen = "¡usted gana! 👍";
     } else {
-        resultado = '¡El crupier gana con la mejor mano de cartas!';
+        resultado = 'El crupier tiene la mejor mano de cartas.';
     }
 
+    txtResumen.innerHTML = resumen;
     txtResultado.innerHTML = resultado;
+    txtDetalles.innerHTML = "";
+    
+    manoCrupierDetalle = convertirMano(manoCrupier);
+    manoJugadorDetalle = convertirMano(manoJugador);
+    bjCrupierTraducido = traducirBooleano(bjCrupier);
+    bjJugadorTraducido = traducirBooleano(bjJugador);
+
+    txtDetalles.innerHTML += `<tr>
+                                <td>Mano</td>
+                                <td>${manoCrupierDetalle}</td>
+                                <td>${manoJugadorDetalle}</td>
+                            </tr>`;
+
+    txtDetalles.innerHTML += `<tr>
+                                <td>Puntos</td>
+                                <td>${puntosCrupier}</td>
+                                <td>${puntosJugador}</td>
+                            </tr>`;
+
+    txtDetalles.innerHTML += `<tr>
+                                <td>Blackjack</td>
+                                <td>${bjCrupierTraducido}</td>
+                                <td>${bjJugadorTraducido}</td>
+                            </tr>`;
+
     dialogInfo.showModal();
 
     // En una futura versión de la app, los siguientes datos se podrían almacenar en un historial
@@ -230,6 +290,11 @@ const evaluarMarcador = () => {
 
 
 const turnoCrupier = () => {
+    // Subimos hasta arriba para ver bien las cartas del crupier, útil para mobile
+    setTimeout(() => {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }, 10); // Tiempo a iPhone para procesar el clic del botón antes de hacer scroll, es un bug de iOS
+
     btnPedir.disabled = true;
     btnParar.disabled = true;
 
